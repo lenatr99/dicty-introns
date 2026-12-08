@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "dicty-introns: analysis code for 'Unspliced RNA is scarce in the Dictyostelium discoideum transcriptome'"
+authors:
+  - family-names: Trnovec
+    given-names: Lena
+license: MIT
+repository-code: "https://github.com/lenatr99/dicty-introns"
+preferred-citation:
+  type: article
+  title: "Unspliced RNA is scarce in the Dictyostelium discoideum transcriptome"
+  authors:
+    - family-names: Trnovec
+      given-names: Lena
+    - family-names: Katoh-Kurasawa
+      given-names: Mariko
+    - family-names: Luo
+      given-names: Jiayi
+    - family-names: Niu
+      given-names: Muchun
+    - family-names: Zong
+      given-names: Chenghang
+    - family-names: Zupan
+      given-names: Blaž
+    - family-names: Shaulsky
+      given-names: Gad
+  status: in-preparation

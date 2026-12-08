@@ -1,0 +1,24 @@
+run	hour	replicate	title
+SRR5099643	00	1	Nugen, replicate 1, hour 00
+SRR5099656	00	2	Nugen, replicate 2, hour 00
+SRR5099644	02	1	Nugen, replicate 1, hour 02
+SRR5099657	02	2	Nugen, replicate 2, hour 02
+SRR5099645	04	1	Nugen, replicate 1, hour 04
+SRR5099658	04	2	Nugen, replicate 2, hour 04
+SRR5099646	06	1	Nugen, replicate 1, hour 06
+SRR5099659	06	2	Nugen, replicate 2, hour 06
+SRR5099647	08	1	Nugen, replicate 1, hour 08
+SRR5099660	08	2	Nugen, replicate 2, hour 08
+SRR5099648	10	1	Nugen, replicate 1, hour 10
+SRR5099661	10	2	Nugen, replicate 2, hour 10
+SRR5099649	12	1	Nugen, replicate 1, hour 12
+SRR5099650	14	1	Nugen, replicate 1, hour 14
+SRR5099662	14	2	Nugen, replicate 2, hour 14
+SRR5099651	16	1	Nugen, replicate 1, hour 16
+SRR5099652	18	1	Nugen, replicate 1, hour 18
+SRR5099663	18	2	Nugen, replicate 2, hour 18
+SRR5099653	20	1	Nugen, replicate 1, hour 20
+SRR5099664	20	2	Nugen, replicate 2, hour 20
+SRR5099654	22	1	Nugen, replicate 1, hour 22
+SRR5099655	24	1	Nugen, replicate 1, hour 24
+SRR5099665	24	2	Nugen, replicate 2, hour 24
