@@ -8,7 +8,7 @@ import hashlib
 from pathlib import Path
 
 import pandas as pd
-from .antisense import dropped_genes
+from .antisense import antisense_overlaps
 from .config import HARMONIZED_RUN, RESULTS, SNAP_BAMS, SNAP_FASTQ
 
 
@@ -65,10 +65,8 @@ def main():
     exon, intron, cells = cells_and_matrices()
     cells['input_reads'], cells['uniquely_mapped'] = zip(*map(star_reads, cells.cell))
     cells['unique_pct'] = (100 * cells.uniquely_mapped / cells.input_reads).round(2)
-    drop = dropped_genes()
     genes = pd.DataFrame(index=exon.index)
-    genes['in_analysis'] = ~genes.index.isin(drop)
-    genes['overlaps_rosengarten_antisense_rna'] = genes.index.isin(drop)
+    genes['overlaps_rosengarten_antisense_rna'] = genes.index.isin(antisense_overlaps())
 
     processed = {}
     for hour in (0, 16):
@@ -81,7 +79,7 @@ def main():
     cells.to_csv(out / 'processed' / 'snapTotal_cells.tsv', sep='\t', index=False)
     genes.to_csv(out / 'processed' / 'snapTotal_genes.tsv', sep='\t')
     processed['snapTotal_cells.tsv'] = 'Retained cells: hour, plate, barcode, reads, uniquely mapped reads, exon and intron units'
-    processed['snapTotal_genes.tsv'] = 'Genes in the matrices; in_analysis = False for the 96 genes overlapping a Rosengarten 2017 antisense RNA'
+    processed['snapTotal_genes.tsv'] = 'Genes in the matrices; overlaps_rosengarten_antisense_rna marks the 96 genes left out in the sensitivity analysis'
 
     write_tsv(out / 'metadata' / '1_STUDY.tsv', [
         ['title', 'Single-cell total RNA sequencing (snapTotal-seq) of growing and developing Dictyostelium discoideum cells'],

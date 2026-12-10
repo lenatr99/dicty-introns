@@ -9,6 +9,7 @@ REFERENCES = ROOT / 'references'
 DATA = ROOT / 'data'
 INPUTS = Path(os.environ.get('INTRONS_INPUTS') or ROOT / 'inputs')
 RESULTS = Path(os.environ.get('INTRONS_RESULTS') or ROOT / 'results')
+EXCLUDE_ANTISENSE = os.environ.get('INTRONS_EXCLUDE_ANTISENSE') == '1'
 
 REF3_GTF = REFERENCES / 'dd_chrFL_2024.gtf.gz'
 CELLRANGER_GTF = REFERENCES / 'dd_chrP4FL_240416.gtf.gz'

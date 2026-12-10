@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from .antisense import dropped_genes
-from .config import POLY_REPLICATES
+from .config import EXCLUDE_ANTISENSE, POLY_REPLICATES
 from .io import completed_inputs, new_output, read_json, runtime_record, sha256, utc_now, write_json
 from .junctions import HOURS
 from .replicates import TAGS
@@ -147,7 +147,6 @@ def main():
     p.add_argument('--n',type=int,default=100)
     p.add_argument('--jobs',type=int,default=6)
     p.add_argument('--per-tag-hour',type=int,default=666)
-    p.add_argument('--keep-antisense-overlaps',action='store_true')
     args=p.parse_args()
     if min(args.n, args.jobs, args.per_tag_hour) < 1:
         p.error('--n, --jobs and --per-tag-hour must be positive')
@@ -156,7 +155,7 @@ def main():
           ('cells.tsv', 'genes.tsv', 'exon.npz', 'intron.npz'))])
     assert read_json(args.source/'COMPLETE.json')['status']=='PASS'
     new_output(args.output);args.output.mkdir()
-    base=build(args.source,args.per_tag_hour,not args.keep_antisense_overlaps)
+    base=build(args.source,args.per_tag_hour,EXCLUDE_ANTISENSE)
     base.obs.to_csv(args.output/'selected_cells.tsv',sep='\t')
     print(utc_now(),'Fitting observed',base.shape,flush=True)
     observed,delta=fit(base)
@@ -165,14 +164,14 @@ def main():
     print(utc_now(),'Observed:',observed,flush=True)
     nulls=[]
     with ProcessPoolExecutor(args.jobs) as pool:
-        for result in pool.map(worker,[(args.source,args.per_tag_hour,SEED+1000+i,not args.keep_antisense_overlaps) for i in range(args.n)]):
+        for result in pool.map(worker,[(args.source,args.per_tag_hour,SEED+1000+i,EXCLUDE_ANTISENSE) for i in range(args.n)]):
             nulls.append(result)
             write_json(args.output/f'null_{len(nulls):03d}.json',result,allow_nan=False)
             print(utc_now(),len(nulls),'/',args.n,result['share_later_middle'],flush=True)
     fields=('share_later_middle','mean_delta_middle')
     summary=dict(finished=utc_now(),description=__doc__,source_summary_sha256=sha256(args.source/'summary.json'),
                  code_sha256=sha256(Path(__file__)),n=args.n,cells=base.n_obs,cells_per_tag_hour=args.per_tag_hour,
-                 seed=SEED,antisense_overlaps_dropped=not args.keep_antisense_overlaps,genes=base.n_vars,direction_tolerance_h=DIRECTION_TOLERANCE_H,
+                 seed=SEED,antisense_overlaps_dropped=EXCLUDE_ANTISENSE,genes=base.n_vars,direction_tolerance_h=DIRECTION_TOLERANCE_H,
                  direction_calculation='row-normalized weighted collection-hour differences in float64',observed=observed,
                  null={f:distribution([r[f] for r in nulls],observed[f]) for f in fields},
                  by_tag={t:{f:distribution([r['by_tag'][t][f] for r in nulls],observed['by_tag'][t][f]) for f in fields} for t in TAGS})

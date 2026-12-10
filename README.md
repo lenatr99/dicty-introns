@@ -25,7 +25,7 @@ using three sequencing methods:
 Main results reproduced by this repository:
 
 - Intron-containing units are only 0.59%–1.33% of informative units in all three methods
-  (Figure 1), although intronic reads are found in 39%–97% of expressed genes (Figure 2).
+  (Figure 1), although intronic reads are found in 40%–97% of expressed genes (Figure 2).
 - Introns with unspliced reads are 8%–18% longer than expression-matched introns without them
   (Figure 3) and sit in genes 14%–26% shorter (Figure 4).
 - The unspliced fraction rises during development (Figures 1 and 5), also within the genes
@@ -161,10 +161,10 @@ UMI); in bulk data it is one read pair. Only uniquely mapped primary alignments 
 is intronic if any of its bases lies in an intron, and exonic if all of them lie in exons.
 
 **Genes.** The 7,785 genes are protein-coding, intron-containing genes on chromosomes 1–6 with a
-single transcript and the same structure in both references. The 96 genes that overlap a long
-noncoding or antisense RNA of Rosengarten et al. 2017 on either strand are removed in every
-analysis (`introns/antisense.py`), which leaves 7,689. All other annotated genes still compete for
-reads during counting.
+single transcript and the same structure in both references. All other annotated genes still
+compete for reads during counting. As a sensitivity analysis, setting `INTRONS_EXCLUDE_ANTISENSE=1`
+before step 5 removes the 96 genes that overlap a long noncoding or antisense RNA of Rosengarten
+et al. 2017 on either strand (`introns/antisense.py`); the results are nearly identical.
 
 **Statistics.** Changes between time points are tested across biological replicates: the three
 tagged scRNA-seq cultures, two snapTotal-seq plates per time point and two bulk series.

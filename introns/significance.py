@@ -13,7 +13,7 @@ ratios; poly(A) one-sample and paired t-tests on the log ratios of the three cul
 Fig 5: Spearman correlation of U/S with hour, one value per hour (bulk: geometric mean of the series),
 with permutation p values.
 Fig 6: OLS intercept with HC3 standard errors, Holm over 3 contrasts.
-The genes overlapping Rosengarten antisense RNAs are dropped unless --keep-antisense-overlaps.
+The genes overlapping Rosengarten antisense RNAs are dropped when INTRONS_EXCLUDE_ANTISENSE=1.
 
     python -m introns.significance
     python -m introns.significance --only S1share --output results/significance_s1share
@@ -566,13 +566,12 @@ def positions(drop):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--resamples', type=int, default=2000)
-    ap.add_argument('--keep-antisense-overlaps', action='store_true')
     ap.add_argument('--only', nargs='*', default=['1', '2', '3c', '4', '5', '6', 'S1'])
     ap.add_argument('--jobs', type=int, default=12)
     ap.add_argument('--output', type=Path, default=SIGNIFICANCE)
     args = ap.parse_args()
     rng = np.random.default_rng(SEED)
-    drop = set() if args.keep_antisense_overlaps else dropped_genes()
+    drop = set(dropped_genes())
     saved = json.load(open(HARMONIZED_RUN / 'summary/summary.json'))['cohorts']
     rows = []
     if '1' in args.only:
