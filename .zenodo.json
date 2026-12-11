@@ -1,0 +1,37 @@
+{
+  "title": "dicty-introns: analysis code for 'Unspliced RNA is scarce in the Dictyostelium discoideum transcriptome'",
+  "upload_type": "software",
+  "description": "<p>Analysis code for the article \"Unspliced RNA is scarce in the Dictyostelium discoideum transcriptome\" (Trnovec, Katoh-Kurasawa, Luo, Niu, Zong, Zupan, Shaulsky; in preparation).</p>\n<p>The code takes sequencing reads from three methods (snapTotal-seq, 10x Genomics scRNA-seq and rRNA-depleted bulk RNA-seq), counts spliced and unspliced molecules at every annotated intron, and produces every number, figure and table in the paper. Main results reproduced:</p>\n<ul>\n<li>Intron-containing units are only 0.59%&ndash;1.33% of informative units in all three methods, although intronic reads are found in 40%&ndash;97% of expressed genes.</li>\n<li>Introns with unspliced reads are 8%&ndash;18% longer than expression-matched introns without them and sit in genes 14%&ndash;26% shorter.</li>\n<li>The unspliced fraction rises during development, also within genes expressed at both 0 and 16 h.</li>\n<li>Terminal introns are less often unspliced than second introns.</li>\n<li>RNA velocity carries little developmental information in these data.</li>\n</ul>\n<p>See README.md for requirements and step-by-step reproduction.</p>",
+  "creators": [
+    {
+      "name": "Trnovec, Lena",
+      "affiliation": "University of Ljubljana",
+      "orcid": "0009-0007-4372-0648"
+    }
+  ],
+  "keywords": [
+    "Dictyostelium discoideum",
+    "splicing",
+    "introns",
+    "unspliced RNA",
+    "RNA velocity",
+    "single-cell RNA-seq",
+    "snapTotal-seq",
+    "RNA-seq"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305468",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90829",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ]
+}
