@@ -176,7 +176,7 @@ value per time point, with exact or permutation p values.
 ## Citation
 
 If you use this code, please cite the paper above. Citation metadata are in `CITATION.cff`. The code is archived on Zenodo
-(https://doi.org/10.5281/zenodo.25085409; version 1.0: https://doi.org/10.5281/zenodo.25085410).
+(https://doi.org/10.5281/zenodo.25085409; version 1.0.1: https://doi.org/10.5281/zenodo.25086950).
 
 ## License
 
