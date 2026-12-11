@@ -49,7 +49,7 @@ data/         small tables: snapTotal-seq cell quality metrics, GSE90829 library
 - **Operating system:** tested on macOS (Apple silicon) and Linux.
 - **Software:** conda. All packages and versions are pinned in `environment.yml`
   (Python 3.10.18, NumPy 1.26.4, pandas 2.3.3, SciPy 1.15.3, pysam 0.23.3, scVelo 0.3.3,
-  STAR 2.7.11b, samtools 1.22.1, Cutadapt 3.4). Cell Ranger 7.2.0 is needed only to realign the
+  STAR 2.7.11b, samtools 1.22.1, Cutadapt 5.1). Cell Ranger 7.2.0 is needed only to realign the
   scRNA-seq reads.
 - **Hardware:** the counting steps run in parallel (`--jobs 12` to `14`), so a multi-core
   workstation or server is recommended. The count tables take about 2 GB of disk. Every step after

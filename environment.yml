@@ -13,6 +13,6 @@ dependencies:
   - anndata=0.11.4
   - scanpy=1.11.4
   - scvelo=0.3.3
-  - cutadapt=3.4
+  - cutadapt=5.1
   - star=2.7.11b
   - samtools=1.22.1

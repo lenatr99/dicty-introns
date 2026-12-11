@@ -110,7 +110,7 @@ def main():
         ['library strategy', 'RNA-Seq'],
     ])
     write_tsv(out / 'metadata' / '4_DATA_PROCESSING.tsv', [[x] for x in [
-        'Adapters were trimmed with Cutadapt 3.4. Read 2 carries the cell barcode and the 5-base UMI.',
+        'Adapters were trimmed with Cutadapt 5.1. Read 2 carries the cell barcode and the 5-base UMI.',
         'Read 1 was aligned with STAR 2.7.11b (two-pass) to D. discoideum reference dd_chrFL_2024 (sequence and annotation are archived with the code), up to 5 mismatches and 5% of the aligned length, introns 5-5,000 bases; only reads with MAPQ 255 (unique) were kept.',
         'Units are all reads of one cell with the same gene and UMI. A unit is intronic if any aligned base lies in an intron, exonic if all aligned bases are in exons; units overlapping a second gene on either strand, or both inside and skipping the same intron, were removed.',
         'Cells more than three scaled MADs from their plate in nuclear exon UMIs, genes detected or mitochondrial percentage were removed (149 of 158 cells kept at 0 h, 164 of 174 at 16 h).',
