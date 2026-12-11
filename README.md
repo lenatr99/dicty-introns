@@ -1,6 +1,7 @@
 # Unspliced RNA is scarce in the *Dictyostelium discoideum* transcriptome
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25085409.svg)](https://doi.org/10.5281/zenodo.25085409)
 
 Analysis code for:
 
@@ -174,7 +175,8 @@ value per time point, with exact or permutation p values.
 
 ## Citation
 
-If you use this code, please cite the paper above. Citation metadata are in `CITATION.cff`.
+If you use this code, please cite the paper above. Citation metadata are in `CITATION.cff`. The code is archived on Zenodo
+(https://doi.org/10.5281/zenodo.25085409; version 1.0: https://doi.org/10.5281/zenodo.25085410).
 
 ## License
 
